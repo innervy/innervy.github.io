@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/logo.png" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Innervy Beta Testing Community 🧪🌿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10B981;
+      --primary-dark: #059669;
+      --primary-light: #ECFDF5;
+      --secondary: #6366F1;
+      --secondary-light: #EEF2FF;
+      --warning: #F59E0B;
+      --warning-light: #FFFBEB;
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #94A3B8;
+      --border-color: #E2E8F0;
+      --border-light: #F1F5F9;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-xl: 36px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-md: 0 12px 30px -8px rgba(16, 185, 129, 0.12);
+      --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Ambient Background Glows */
+    .bg-glow-1 {
+      position: fixed;
+      top: -120px;
+      right: -80px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(248, 250, 252, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow-2 {
+      position: fixed;
+      bottom: -120px;
+      left: -80px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header Bar */
+    header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 24px 80px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #064E3B 0%, #047857 50%, #059669 100%);
+      border-radius: var(--radius-xl);
+      padding: 48px 44px;
+      color: #FFFFFF;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -10px rgba(4, 120, 87, 0.3);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 720px;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* Step Cards Container */
+    .steps-section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .steps-section-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .step-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(16, 185, 129, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .step-num-badge {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .step-info-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .step-info-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .step-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+      white-space: nowrap;
+    }
+
+    .step-action-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+    }
+
+    .step-action-btn-secondary {
+      background: var(--secondary);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+    }
+
+    .step-action-btn-secondary:hover {
+      background: #4F46E5;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+    }
+
+    /* Callout & Note Box */
+    .note-box {
+      background-color: var(--warning-light);
+      border: 1px solid #FDE68A;
+      border-left: 5px solid var(--warning);
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      margin: 36px 0;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .note-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .note-content p {
+      font-size: 14px;
+      color: #92400E;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .note-content strong {
+      color: #78350F;
+    }
+
+    /* Features Grid Box */
+    .features-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 36px;
+    }
+
+    .features-card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-item {
+      background: var(--bg);
+      border: 1px solid var(--border-color);
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-emoji {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .feature-text-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .feature-text-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Contact & Support Section */
+    .support-card {
+      background: linear-gradient(135deg, var(--secondary-light), #FFFFFF);
+      border: 1px solid #C7D2FE;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+    }
+
+    .support-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .support-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .support-email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+    .support-email-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 40px 24px;
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Mobile Responsive Rules */
+    @media (max-width: 768px) {
+      main {
+        padding: 0 16px 60px 16px;
+      }
+      .hero {
+        padding: 32px 24px;
+      }
+      .hero-title {
+        font-size: 26px;
+      }
+      .hero-subtitle {
+        font-size: 14px;
+      }
+      .step-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 24px;
+        text-align: left;
+      }
+      .step-num-badge {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+      }
+      .step-action-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .features-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glows -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo-group">
+        <div class="logo-badge">🌿</div>
+        <div class="logo-text">Innervy</div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">User Guide</a>
+        <a href="privacy.html" class="nav-link">Privacy Policy</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-badge">🧪 Innervy Beta Tester Guide</div>
+      <h1 class="hero-title">Join the Innervy Tester Community</h1>
+      <p class="hero-subtitle">Help us test new features, refine AI companion reflections, and shape the future of emotional mindfulness and self-compassion on Android.</p>
+    </section>
+
+    <!-- Step-by-Step Joining Guide -->
+    <section>
+      <h2 class="steps-section-title">How to Join as a Beta Tester (3 Simple Steps)</h2>
+      <p class="steps-section-subtitle">Follow these 3 quick steps to unlock beta access on your Android device:</p>
+
+      <!-- Step 1 -->
+      <div class="step-card">
+        <div class="step-num-badge">1</div>
+        <div>
+          <h3 class="step-info-title">Join the Official Testers Group 👥</h3>
+          <p class="step-info-desc">Click the button below to join our official Google Testers Group (<code>innervy-tester</code>). Joining this group authorizes your Google account as an eligible beta tester on Google Play.</p>
+        </div>
+        <a href="https://groups.google.com/g/innervy-tester" target="_blank" rel="noopener noreferrer" class="step-action-btn">
+          Join Google Group &rarr;
+        </a>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card">
+        <div class="step-num-badge">2</div>
+        <div>
+          <h3 class="step-info-title">Opt-In on Google Play 🧪</h3>
+          <p class="step-info-desc">After joining the Google Group, open the Play Store tester invitation link and tap <strong>"Become a Tester"</strong>. This activates beta builds for your Play Store account.</p>
+        </div>
+        <a href="https://play.google.com/apps/testing/com.makesense.innervy" target="_blank" rel="noopener noreferrer" class="step-action-btn step-action-btn-secondary">
+          Opt-In on Play Store &rarr;
+        </a>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card">
+        <div class="step-num-badge">3</div>
+        <div>
+          <h3 class="step-info-title">Download & Test the App 📱</h3>
+          <p class="step-info-desc">Open the Play Store on your Android phone, download or update Innervy, and start exploring new features, 1-tap check-ins, and Kind Companion AI chat!</p>
+        </div>
+        <a href="https://play.google.com/store/apps/details?id=com.makesense.innervy" target="_blank" rel="noopener noreferrer" class="step-action-btn">
+          Get App on Play Store &rarr;
+        </a>
+      </div>
+    </section>
+
+    <!-- Important Tester Note Callout -->
+    <div class="note-box">
+      <div class="note-icon">💡</div>
+      <div class="note-content">
+        <p><strong>Testing Requirement:</strong> Please make sure you are logged into the same Google/Gmail account on your phone's Google Play Store app as the account you used to join the Google Group. If the update doesn't appear immediately, clear your Play Store app cache under phone <em>Settings &rarr; Apps &rarr; Google Play Store &rarr; Clear Cache</em>.</p>
+      </div>
+    </div>
+
+    <!-- Key Features to Test Card -->
+    <section class="features-card">
+      <h3 class="features-card-title">🔍 Key Features to Explore & Test</h3>
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-emoji">😊</span>
+          <div>
+            <div class="feature-text-title">1-Tap Emotion Check-ins</div>
+            <div class="feature-text-desc">Log your feelings in 2 seconds with core mood pills.</div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-emoji">🤖</span>
+          <div>
+            <div class="feature-text-title">Kind Companion AI Chat</div>
+            <div class="feature-text-desc">Test real-time streaming AI active listening & venting.</div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-emoji">📅</span>
+          <div>
+            <div class="feature-text-title">Reflection Calendar</div>
+            <div class="feature-text-desc">View Day, Week, and Month mood history highlights.</div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-emoji">🧘</span>
+          <div>
+            <div class="feature-text-title">Coping Toolbox</div>
+            <div class="feature-text-desc">Practice 5-4-3-2-1 Grounding & Deep Breathing guides.</div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-emoji">🔒</span>
+          <div>
+            <div class="feature-text-title">App PIN Security</div>
+            <div class="feature-text-desc">Test 4-digit PIN setup & auto-lock timeouts in Profile.</div>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-emoji">🌱</span>
+          <div>
+            <div class="feature-text-title">Sprout Journey</div>
+            <div class="feature-text-desc">Advance your seedling by maintaining check-in streaks.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Feedback -->
+    <section class="support-card">
+      <h3 class="support-title">Found a Bug or Have Feedback? 💬</h3>
+      <p class="support-desc">Your feedback is incredibly valuable! Share your thoughts or report issues directly to our developer team:</p>
+      <a href="mailto:innervyapplication@gmail.com" class="support-email-link">
+        ✉️ innervyapplication@gmail.com
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Innervy. All rights reserved. | <a href="index.html">User Guide</a> | <a href="privacy.html">Privacy Policy</a> | <a href="tester.html">Tester Guide</a></p>
+  </footer>
+
+</body>
+</html>
